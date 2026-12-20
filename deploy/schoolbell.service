@@ -1,0 +1,22 @@
+# /etc/systemd/system/schoolbell.service
+# Runs as a normal user that may use the sound card (audio group).
+[Unit]
+Description=Schoolbell web server
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=schoolbell
+Group=audio
+ExecStart=/usr/local/bin/schoolbell-web serve --data /var/lib/schoolbell --listen 127.0.0.1:8080 --tz Europe/Budapest --secure-cookies --trust-proxy
+Restart=always
+RestartSec=3
+StateDirectory=schoolbell
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# Sound devices must stay reachable, so PrivateDevices is NOT set.
+
+[Install]
+WantedBy=multi-user.target

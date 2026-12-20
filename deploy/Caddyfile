@@ -1,0 +1,4 @@
+# TLS reverse proxy: replace the host name. Caddy gets the certificate automatically.
+bell.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
